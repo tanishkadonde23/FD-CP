@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgriAi - Farmer Dashboard</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="farmer.css">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="logo">
+      <i class="fas fa-leaf"></i> AgriAi
+    </div>
+    <ul class="nav-links">
+      <li><a href="#" class="active">Dashboard</a></li>
+      <li><a href="#">Analytics</a></li>
+      <li><a href="#">Help/FAQ</a></li>
+    </ul>
+    <div class="user-actions">
+      <button id="languageToggle" title="Change language">
+        EN 🇬🇧
+      </button>
+      <button id="darkToggle" title="Toggle dark mode">
+        <i class="fas fa-moon"></i>
+      </button>
+      <button class="btn-outline">
+        <i class="fas fa-user"></i> Farmer Profile
+      </button>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <div class="container">
+    <!-- Main Content Area -->
+    <div class="main-content">
+      <!-- Query Panel -->
+      <div class="query-panel">
+        <h2><i class="fas fa-question-circle"></i> Ask Your Question</h2>
+
+        <div class="input-methods">
+          <button class="input-btn active" data-input="text">
+            <i class="fas fa-keyboard"></i> Text
+          </button>
+          <button class="input-btn" data-input="image">
+            <i class="fas fa-camera"></i> Image
+          </button>
+          <button class="input-btn" data-input="voice">
+            <i class="fas fa-microphone"></i> Voice
+          </button>
+        </div>
+
+        <!-- Text Input -->
+        <div class="input-content text-input-content">
+          <textarea class="text-input" placeholder="Type your crop question here... Example: Why are my wheat leaves turning yellow?"></textarea>
+        </div>
+
+        <!-- Image Input -->
+        <div class="input-content image-input-content" style="display: none;">
+          <div class="upload-area">
+            <i class="fas fa-cloud-upload-alt"></i>
+            <p>Click to upload or drag & drop</p>
+            <p>JPG, PNG up to 5MB</p>
+          </div>
+          <div class="image-preview" style="display: none;">
+            <img src="#" alt="Preview" style="max-width: 100%; border-radius: 8px; margin-top: 1rem;">
+          </div>
+        </div>
+
+        <!-- Voice Input -->
+        <div class="input-content voice-input-content" style="display: none;">
+          <div class="voice-input">
+            <i class="fas fa-microphone"></i>
+            <p>Click the microphone and speak your question</p>
+            <p class="recording-status">Not recording</p>
+          </div>
+        </div>
+
+        <button class="action-btn" id="submitQuery">
+          <i class="fas fa-paper-plane"></i> Submit Question
+        </button>
+      </div>
+
+      <!-- AI Response Panel -->
+      <div class="response-panel">
+        <h2><i class="fas fa-robot"></i> AI Advice</h2>
+
+        <div class="chat-container">
+          <div class="message ai">
+            <div class="message-header">
+              <span>AgriAi Assistant</span>
+              <span>Just now</span>
+            </div>
+            <p>Hello! I'm here to help with your farming questions. Ask me about crops, pests, irrigation, or anything else related to farming.</p>
+          </div>
+          <!-- Responses will be added here dynamically -->
+        </div>
+
+        <div class="confidence-meter">
+          <div class="meter-label">AI Confidence Level:</div>
+          <div class="meter-bar">
+            <div class="meter-fill" style="width: 0%"></div>
+          </div>
+          <div class="meter-value">0%</div>
+        </div>
+
+        <div class="escalation-notice" style="display: none;">
+          <i class="fas fa-exclamation-triangle"></i>
+          <div>This query has been escalated to an expert. You will receive a response shortly.</div>
+        </div>
+
+        <div class="feedback-section">
+          <button class="feedback-btn positive">
+            <i class="fas fa-thumbs-up"></i> Helpful
+          </button>
+          <button class="feedback-btn negative">
+            <i class="fas fa-thumbs-down"></i> Not Helpful
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Query History Panel -->
+    <div class="history-panel">
+      <h2><i class="fas fa-history"></i> Query History</h2>
+
+      <div class="history-list">
+        <div class="history-item resolved">
+          <div class="history-header">
+            <div class="history-type">
+              <i class="fas fa-keyboard"></i> Text
+            </div>
+            <div class="history-time">2 hours ago</div>
+          </div>
+          <div class="history-text">How often should I water my tomato plants in summer?</div>
+          <span class="history-status status-resolved">Resolved</span>
+        </div>
+
+        <div class="history-item escalated">
+          <div class="history-header">
+            <div class="history-type">
+              <i class="fas fa-camera"></i> Image
+            </div>
+            <div class="history-time">1 day ago</div>
+          </div>
+          <div class="history-text">What is this pest on my wheat crop?</div>
+          <span class="history-status status-escalated">With Expert</span>
+        </div>
+
+        <div class="history-item resolved">
+          <div class="history-header">
+            <div class="history-type">
+              <i class="fas fa-keyboard"></i> Text
+            </div>
+            <div class="history-time">2 days ago</div>
+          </div>
+          <div class="history-text">Best fertilizer for mango trees?</div>
+          <span class="history-status status-resolved">Resolved</span>
+        </div>
+
+        <div class="history-item pending">
+          <div class="history-header">
+            <div class="history-type">
+              <i class="fas fa-microphone"></i> Voice
+            </div>
+            <div class="history-time">3 days ago</div>
+          </div>
+          <div class="history-text">How to treat brown spots on rice leaves?</div>
+          <span class="history-status status-pending">Processing</span>
+        </div>
+      </div>
+
+      <div class="offline-notice">
+        <i class="fas fa-wifi"></i>
+        <div>Works even with low internet — queries saved and sent later</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notification -->
+  <div class="notification">
+    <i class="fas fa-check-circle"></i>
+    <div class="notification-content">Your message here</div>
+  </div>
+
+  <script src="farmer.js"></script>
+</body>
+</html>

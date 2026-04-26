@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgriAI Role Selection</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="roles.css">
+</head>
+<body>
+
+  <!-- Floating particles -->
+  <div class="particles" id="particles"></div>
+
+  <div class="container">
+    <div class="header">
+      <h1>Join The AgriAI Community</h1>
+      <p class="subtitle">Select your role to access personalized agricultural insights and tools</p>
+    </div>
+
+    <div class="roles">
+      <div class="role-box" onclick="openModal('Farmer')">
+        <div class="role-icon">🌾</div>
+        <h3>Farmer</h3>
+        <p>Access personalized agricultural advice, weather forecasts, market trends, and crop management tools.</p>
+        <ul class="role-features">
+          <li>Personalized crop recommendations</li>
+          <li>Real-time weather alerts</li>
+          <li>Market price trends</li>
+          <li>Pest & disease identification</li>
+          <li>Irrigation scheduling</li>
+        </ul>
+        <button class="role-button">Select Farmer</button>
+      </div>
+
+      <div class="role-box" onclick="openModal('Expert')">
+        <div class="role-icon">👩‍🌾</div>
+        <h3>Agricultural Expert</h3>
+        <p>Provide guidance, analyze farm data, and contribute to the agricultural knowledge base.</p>
+        <ul class="role-features">
+          <li>Answer farmer queries</li>
+          <li>Access to expert community</li>
+          <li>Research collaboration tools</li>
+          <li>Trend analysis dashboard</li>
+          <li>Knowledge sharing platform</li>
+        </ul>
+        <button class="role-button">Select Expert</button>
+      </div>
+
+      <div class="role-box" onclick="openModal('Policymaker')">
+        <div class="role-icon">🏛️</div>
+        <h3>Policymaker</h3>
+        <p>Monitor agricultural trends, analyze data, and make informed policy decisions.</p>
+        <ul class="role-features">
+          <li>Regional agricultural analytics</li>
+          <li>Policy impact assessment</li>
+          <li>Trend visualization tools</li>
+          <li>Stakeholder communication</li>
+          <li>Resource allocation planning</li>
+        </ul>
+        <button class="role-button">Select Policymaker</button>
+      </div>
+    </div>
+
+    <div class="footer">
+      <p>© 2023 AgriAI | Revolutionizing Agriculture Through AI</p>
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <div id="userModal" class="modal">
+    <div class="modal-content">
+      <span class="modal-close" onclick="closeModal()">&times;</span>
+      <h2 id="roleTitle"></h2>
+      <div id="modalFields"></div>
+      <div class="modal-actions">
+        <button class="modal-btn primary" onclick="submitDetails()">Continue</button>
+        <button class="modal-btn secondary" onclick="closeModal()">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="roles.js"></script>
+</body>
+</html>
